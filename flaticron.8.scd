@@ -1,4 +1,4 @@
-flaticron(8) "0.2~pre3"
+flaticron(8) "0.2"
 
 ; SPDX-License-Identifier: LGPL-2.1-or-later
 

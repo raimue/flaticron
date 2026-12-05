@@ -13,8 +13,8 @@ flaticron uses [bsd-mailx(1)](https://manpages.debian.org/testing/bsd-mailx/bsd-
 Download the Debian package from the [latest release](https://github.com/raimue/flaticron/releases/) and install it locally:
 
 ```
-wget https://github.com/raimue/flaticron/releases/download/v0.1/flaticron_0.1_all.deb
-sudo apt install ./flaticron_0.1_all.deb
+wget https://github.com/raimue/flaticron/releases/download/v0.2/flaticron_0.2_all.deb
+sudo apt install ./flaticron_0.2_all.deb
 ```
 
 ## Manual installation from git repository
