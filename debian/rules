@@ -4,3 +4,6 @@
 
 override_dh_auto_install:
 	$(MAKE) install PREFIX=/usr SYSTEMDLIBDIR=/usr/lib/systemd DESTDIR=$(CURDIR)/debian/flaticron
+
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable

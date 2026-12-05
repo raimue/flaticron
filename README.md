@@ -41,7 +41,12 @@ sudo make install
 
 If you use the recommended system-wide installation, no special setup is necessary. Make sure you receive mail for the user *root* by configuring your address in /etc/aliases accordingly. As an alternative, set the mail address for your user in the config file at `/etc/flaticron/flaticron.conf`.
 
-For automatic daily update checks, enable the systemd timer in the system-wide installation:
+When installed from the Debian package, the system-wide `flaticron.timer` is enabled automatically. To disable it:
+```
+sudo systemctl disable --now flaticron.timer
+```
+
+For a manual installation, enable the systemd timer to run automatic daily update checks:
 ```
 sudo systemctl enable --now flaticron.timer
 ```
@@ -59,7 +64,7 @@ If you prefer `flatpak --user`, you can configure the email address for your use
 EMAIL="you@example.org"
 ```
 
-Then enable the systemd timer unit for your user session:
+Then enable the systemd timer unit for your user session. The Debian package installs this unit but does not enable it automatically:
 ```
 systemctl --user enable --now flaticron.timer
 ```
