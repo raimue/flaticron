@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+system_timer=/etc/systemd/system/timers.target.wants/flaticron.timer
+user_timer=/etc/systemd/user/timers.target.wants/flaticron.timer
+
+if [ ! -L "$system_timer" ]; then
+    echo "system timer is not enabled: $system_timer" >&2
+    exit 1
+fi
+
+if [ -e "$user_timer" ] || [ -L "$user_timer" ]; then
+    echo "user timer should not be enabled on fresh install: $user_timer" >&2
+    exit 1
+fi

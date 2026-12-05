@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+program=/usr/sbin/flaticron
+"$program" --help >/dev/null
+"$program" --version | grep -F 'flaticron '

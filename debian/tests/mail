@@ -1,0 +1,52 @@
+#!/bin/sh
+set -eu
+
+program=/usr/sbin/flaticron
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT HUP INT TERM
+
+cat >"$tmpdir/flatpak" <<'EOF'
+#!/bin/sh
+set -eu
+
+case " $* " in
+    *" --system "*) ;;
+    *) echo "expected --system argument" >&2; exit 1 ;;
+esac
+
+case " $* " in
+    *" update --appstream "*) exit 0 ;;
+    *" remote-ls --updates "*)
+        if [ "${FAKE_UPDATES:-0}" = 1 ]; then
+            printf 'org.example.App\tstable\tflathub\n'
+        fi
+        ;;
+    *) echo "unexpected flatpak arguments: $*" >&2; exit 1 ;;
+esac
+EOF
+cat >"$tmpdir/bsd-mailx" <<'EOF'
+#!/bin/sh
+set -eu
+
+printf '%s\n' "$@" >"$MAIL_ARGS"
+cat >"$MAIL_BODY"
+EOF
+chmod 0755 "$tmpdir/flatpak" "$tmpdir/bsd-mailx"
+
+PATH="$tmpdir:$PATH" \
+    FLATPAK="$tmpdir/flatpak" \
+    FAKE_UPDATES=1 \
+    MAIL_ARGS="$tmpdir/mail.args" \
+    MAIL_BODY="$tmpdir/mail.body" \
+    "$program" --system --email test@example.invalid
+
+grep -Fqx -- '-s' "$tmpdir/mail.args"
+grep -Fq '1 flatpak system update(s) for ' "$tmpdir/mail.args"
+[ "$(grep -Fxc -- '-a' "$tmpdir/mail.args")" -eq 3 ]
+grep -Fqx 'test@example.invalid' "$tmpdir/mail.args"
+grep -Fqx 'MIME-Version: 1.0' "$tmpdir/mail.args"
+grep -Fqx 'Content-type: text/plain; charset=UTF-8' "$tmpdir/mail.args"
+grep -Fqx 'Content-transfer-encoding: 8bit' "$tmpdir/mail.args"
+grep -Fq 'org.example.App' "$tmpdir/mail.body"
+grep -Fq 'stable' "$tmpdir/mail.body"
+grep -Fq 'flathub' "$tmpdir/mail.body"
