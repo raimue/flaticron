@@ -1,4 +1,4 @@
-flaticron (0.2~pre3) UNRELEASED; urgency=medium
+flaticron (0.2~pre4) UNRELEASED; urgency=medium
 
   * Add man page for flaticron(8) command.
   * Allow overriding EMAIL from command line with --email <addr>.
@@ -7,8 +7,10 @@ flaticron (0.2~pre3) UNRELEASED; urgency=medium
     to avoid incompatible mailx implementations.
   * Bump Standards-Version to 4.7.2.
   * Add Rules-Requires-Root: no to allow rootless builds.
+  * Require explicit opt-in to enable systemd user timer on new installs.
+  * Add some basic autopkgtests for command behavior.
 
- -- Rainer Müller <raimue@codingfarm.de>  Fri, 04 Sep 2026 19:49:27 +0200
+ -- Rainer Müller <raimue@codingfarm.de>  Sat, 05 Dec 2026 16:38:08 +0100
 
 flaticron (0.1) unstable; urgency=medium
 
