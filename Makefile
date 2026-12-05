@@ -12,6 +12,7 @@ SYSTEMDUSERDIR=$(SYSTEMDLIBDIR)/user
 DATADIR=$(PREFIX)/share
 MANDIR=$(PREFIX)/share/man
 DOCDIR=$(DATADIR)/doc
+TESTS=$(shell find debian/tests -type f -executable -print 2>/dev/null | sort)
 
 all: flaticron.8
 
@@ -49,4 +50,4 @@ clean:
 	$(RM) flaticron.8
 
 check:
-	shellcheck flaticron flaticron.conf
+	shellcheck flaticron flaticron.conf $(TESTS)
